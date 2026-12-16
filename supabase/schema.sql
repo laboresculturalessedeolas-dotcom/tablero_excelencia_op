@@ -178,6 +178,9 @@ create policy acciones_borrar on public.acciones
 revoke all on public.perfiles, public.registros, public.semanas, public.acciones from anon;
 grant select on public.perfiles to authenticated;
 grant select, insert, update, delete on public.registros, public.semanas, public.acciones to authenticated;
+-- La función admin-usuarios usa la clave service_role: en proyectos nuevos hay que concederle los permisos.
+grant select, insert, update, delete on public.perfiles, public.registros, public.semanas, public.acciones to service_role;
+grant usage, select on all sequences in schema public to service_role;
 
 -- =====================================================================
 -- PRIMER ADMINISTRADOR (ejecutar DESPUÉS de crear el usuario en

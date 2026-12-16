@@ -48,17 +48,18 @@ function llamar(ruta: string, init: RequestInit = {}) {
 async function quienLlama(req: Request): Promise<{ id: string } | null> {
   const auth = req.headers.get("Authorization") ?? "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
-  if (!token) return null;
+  if (!token) { console.log("diag: sin token"); return null; }
+  const apikey = req.headers.get("apikey") ?? SERVICE_KEY;
   const r = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
-    headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${token}` },
+    headers: { apikey, Authorization: `Bearer ${token}` },
   });
-  if (!r.ok) return null;
+  if (!r.ok) { console.log("diag: auth/v1/user status", r.status); return null; }
   const u = await r.json();
-  if (!u?.id) return null;
+  if (!u?.id) { console.log("diag: auth/v1/user sin id"); return null; }
   const p = await llamar(`/rest/v1/perfiles?id=eq.${u.id}&select=rol,activo`);
-  if (!p.ok) return null;
+  if (!p.ok) { console.log("diag: perfiles status", p.status, (await p.text()).slice(0, 200)); return null; }
   const filas = await p.json();
-  if (!filas.length || filas[0].rol !== "admin" || !filas[0].activo) return null;
+  if (!filas.length || filas[0].rol !== "admin" || !filas[0].activo) { console.log("diag: no admin", JSON.stringify(filas)); return null; }
   return { id: u.id };
 }
 
@@ -154,7 +155,8 @@ Deno.serve(async (req: Request) => {
     if (b.accion === "crear") return await crear(b);
     if (b.accion === "actualizar") return await actualizar(b, yo.id);
     return fallo(400, "Acción no válida.");
-  } catch (_e) {
+  } catch (e) {
+    console.log("diag: excepcion", String(e));
     return fallo(500, "Error interno.");
   }
 });
