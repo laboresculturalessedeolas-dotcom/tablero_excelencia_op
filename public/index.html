@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tablero de Resultados · Labores Culturales</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css"></head>
+<body class="login-view">
+
+<main id="v-login" class="login" hidden>
+<div class="login-box">
+<div class="tb-band"><div><h1 style="margin:0">Tablero de Resultados</h1><p class="tb-sub">Labores Culturales</p></div></div>
+<form id="f-login" autocomplete="on">
+<p class="cfg-aviso" id="cfg-aviso" hidden>Falta configurar la conexión: edite <b>public/config.js</b> con la URL y la clave pública de su proyecto de Supabase.</p>
+<label>Usuario<input name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+<label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="tb-btn primary" type="submit">Ingresar</button>
+<p class="tb-msg err" id="l-err" hidden></p>
+</form></div></main>
+
+<div id="v-app" class="wrap" hidden>
+<div class="userbar"><span class="who"><b id="u-nombre"></b><span class="rol" id="u-rol"></span></span>
+<button class="tb-btn" id="b-usuarios" hidden>Usuarios</button>
+<button class="tb-btn" id="b-pass">Cambiar contraseña</button>
+<button class="tb-btn" id="b-salir">Salir</button></div>
+
+<section class="dlg" id="d-pass" hidden><h2>Cambiar contraseña</h2>
+<form id="f-pass"><label>Contraseña actual<input name="actual" type="password" autocomplete="current-password" required></label>
+<label>Nueva contraseña (mínimo 8 caracteres)<input name="nueva" type="password" autocomplete="new-password" minlength="8" required></label>
+<div class="tb-actions"><button class="tb-btn primary" type="submit">Guardar</button><p class="tb-msg" id="p-msg" hidden></p></div></form></section>
+
+<section class="dlg adm" id="d-usuarios" hidden><h2>Usuarios</h2>
+<form id="f-nuevo">
+<label>Usuario<input name="usuario" autocapitalize="none" spellcheck="false" required placeholder="ej. jperez"></label>
+<label>Nombre<input name="nombre" required></label>
+<label>Contraseña inicial<input name="password" type="text" minlength="8" required autocomplete="off"></label>
+<label>Rol<select name="rol"><option value="editor">Editor (registra datos)</option><option value="lector">Lector (solo consulta)</option><option value="admin">Administrador</option></select></label>
+<button class="tb-btn primary" type="submit">Crear usuario</button></form>
+<p class="tb-msg" id="n-msg" hidden></p>
+<div class="tb-wrap"><table class="tb-table" style="min-width:560px"><thead><tr><th>Usuario</th><th>Nombre</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="t-usuarios"></tbody></table></div></section>
+
+<header class="tb-head">
+<div class="tb-band"><div><h1>Tablero de Resultados</h1><p class="tb-sub">Labores Culturales</p></div><div class="tb-brand" aria-label="Flores El Trigal"><span>FLORES</span><b>EL TRIGAL</b></div></div>
+<p class="tb-take" id="take"></p>
+</header>
+
+<div class="tb-filter" id="filtro">
+<label>Ver por área o supervisor<select id="vista" aria-label="Ver por área o supervisor"><option value="todas">Todas las áreas</option><optgroup label="Oscar Iván García Ríos"><option value="sup-oscar">Todas las áreas de Oscar Iván García Ríos</option><option value="area-dxz">Desbotón DXZ</option></optgroup><optgroup label="Maritza Alejandra Naranjo"><option value="sup-maritza">Todas las áreas de Maritza Alejandra Naranjo</option><option value="area-desmalece">Desmalece</option><option value="area-ruscus">Corte Ruscus</option><option value="area-poz">Desbotón POZ</option></optgroup><optgroup label="Lina Maritza Gómez"><option value="sup-lina">Todas las áreas de Lina Maritza Gómez</option><option value="area-coquito">Coquito</option><option value="area-tutorado">Tutorado</option><option value="area-stomp">Aplicación Stomp</option><option value="area-malla">Colocación de malla</option></optgroup><optgroup label="Cristian Ramiro Tobón"><option value="sup-cristian">Todas las áreas de Cristian Ramiro Tobón</option><option value="area-luces">Luces y cortinas</option><option value="area-b9">Aplicación de B-9</option></optgroup></select></label>
+<p class="tb-vista" id="vista-desc">—</p>
+</div>
+
+<p class="readonly-note" id="note-lector" hidden>Tu usuario es de solo consulta: puedes ver el tablero pero no registrar datos.</p>
+
+<section class="tb-panel" id="registro">
+<h2>Registro del día</h2>
+<p>Elige el área y la fecha (o toca un día en cualquier calendario), completa lo que tengas y guarda. Cada área tiene su propio registro diario. Deja vacío lo que no aplique; si borras todo y guardas, el día se elimina.</p>
+<form id="f-dia" class="tb-form" novalidate>
+<div class="tb-fields" style="max-width:560px">
+<label>Área<select name="area" required><option value="">Elige el área…</option><optgroup label="Oscar Iván García Ríos"><option value="dxz">Desbotón DXZ</option></optgroup><optgroup label="Maritza Alejandra Naranjo"><option value="desmalece">Desmalece</option><option value="ruscus">Corte Ruscus</option><option value="poz">Desbotón POZ</option></optgroup><optgroup label="Lina Maritza Gómez"><option value="coquito">Coquito</option><option value="tutorado">Tutorado</option><option value="stomp">Aplicación Stomp</option><option value="malla">Colocación de malla</option></optgroup><optgroup label="Cristian Ramiro Tobón"><option value="luces">Luces y cortinas</option><option value="b9">Aplicación de B-9</option></optgroup></select></label>
+<label>Fecha<input name="fecha" type="date" min="2020-01-01" max="2100-12-31" required></label>
+</div>
+<div class="tb-fields">
+<fieldset class="tb-fs"><legend>Seguridad</legend><div class="tb-fields"><label>Accidentes del día<input name="accidentes" inputmode="decimal" autocomplete="off" placeholder="0"></label><label>Días sin accidentes (acumulado)<input name="dias_sin" inputmode="decimal" autocomplete="off" placeholder=""></label></div></fieldset>
+<fieldset class="tb-fs"><legend>Presentismo</legend><div class="tb-fields"><label>Personal programado<input name="programados" inputmode="decimal" autocomplete="off" placeholder=""></label><label>Personal presente<input name="presentes" inputmode="decimal" autocomplete="off" placeholder=""></label></div></fieldset>
+<fieldset class="tb-fs"><legend>Calidad</legend><div class="tb-fields"><label>Calificación de calidad<input name="calidad" inputmode="decimal" autocomplete="off" placeholder=""></label></div></fieldset>
+<fieldset class="tb-fs"><legend>Productividad</legend><div class="tb-fields"><label><span id="lbl-rend">—</span><input name="prod_a" inputmode="decimal" autocomplete="off"></label><p class="tb-hint" id="hint-rend">—</p></div></fieldset>
+</div>
+<div class="tb-actions"><button type="submit" class="tb-btn primary">Guardar día</button><p class="tb-msg" id="f-msg" hidden></p></div>
+</form>
+</section>
+
+<div class="tb-nav">
+<button type="button" class="tb-btn" id="m-prev" aria-label="Mes anterior">←</button>
+<span class="tb-mes" id="mes-label">—</span>
+<button type="button" class="tb-btn" id="m-next" aria-label="Mes siguiente">→</button>
+<button type="button" class="tb-btn" id="m-hoy">Mes actual</button>
+<div class="tb-legend"><span class="l-ok">Cumple</span><span class="l-bad">No cumple</span><span>Sin dato</span></div>
+</div>
+
+<div class="tb-grid" id="indicadores"></div>
+
+<section class="tb-panel" id="ejecucion" style="margin-top:28px">
+<h2>Ejecución de las labores</h2>
+<p>Dato semanal vigente en el último día con datos del mes. La línea marca el 100 %.</p>
+<div class="tb-ejec" id="ejec"></div>
+<p id="gap-p" hidden></p>
+</section>
+
+<section class="tb-panel" id="semanal">
+<h2>Datos semanales: permanencia y ejecución</h2>
+<p>Estos datos se registran una vez por semana: la permanencia que comparte Gestión Humana y la ejecución de horas, de costo y de producción. Elige el área y cualquier día de esa semana, escribe los porcentajes que tengas y guarda: se aplican de lunes a domingo (hasta hoy) y pintan los calendarios de Buena permanencia y de Costo.</p>
+<form id="f-sem" class="tb-form" novalidate>
+<div class="tb-fields">
+<label>Área<select name="area" required><option value="">Elige el área…</option><optgroup label="Oscar Iván García Ríos"><option value="dxz">Desbotón DXZ</option></optgroup><optgroup label="Maritza Alejandra Naranjo"><option value="desmalece">Desmalece</option><option value="ruscus">Corte Ruscus</option><option value="poz">Desbotón POZ</option></optgroup><optgroup label="Lina Maritza Gómez"><option value="coquito">Coquito</option><option value="tutorado">Tutorado</option><option value="stomp">Aplicación Stomp</option><option value="malla">Colocación de malla</option></optgroup><optgroup label="Cristian Ramiro Tobón"><option value="luces">Luces y cortinas</option><option value="b9">Aplicación de B-9</option></optgroup></select></label>
+<label>Día de la semana<input name="semana" type="date" min="2020-01-01" max="2100-12-31" required></label>
+<label>Permanencia (%)<input name="permanencia" inputmode="decimal" autocomplete="off"></label>
+<label>Ejecución de horas (%)<input name="ejec_horas" inputmode="decimal" autocomplete="off"></label>
+<label>Ejecución de costo (%)<input name="ejec_costo" inputmode="decimal" autocomplete="off"></label>
+<label>Ejecución de producción (%)<input name="ejec_prod" inputmode="decimal" autocomplete="off"></label>
+</div>
+<div class="tb-actions"><button type="submit" class="tb-btn primary">Guardar semana</button><p class="tb-msg" id="w-msg" hidden></p></div>
+</form>
+</section>
+
+<section class="tb-panel" id="planes">
+<h2>Planes de acción</h2>
+<p>Un hallazgo por fila: qué pasó, por qué, qué se hará, quién y para cuándo.</p>
+<form id="f-acc" class="tb-form" novalidate>
+<div class="tb-fields">
+<label>Indicador<select name="indicador"><option>Seguridad</option><option>Presentismo</option><option>Buena permanencia</option><option>Calidad</option><option>Productividad</option><option>Costo</option></select></label>
+<label>Área<select name="area"><option value="">General (sin área)</option><optgroup label="Oscar Iván García Ríos"><option value="dxz">Desbotón DXZ</option></optgroup><optgroup label="Maritza Alejandra Naranjo"><option value="desmalece">Desmalece</option><option value="ruscus">Corte Ruscus</option><option value="poz">Desbotón POZ</option></optgroup><optgroup label="Lina Maritza Gómez"><option value="coquito">Coquito</option><option value="tutorado">Tutorado</option><option value="stomp">Aplicación Stomp</option><option value="malla">Colocación de malla</option></optgroup><optgroup label="Cristian Ramiro Tobón"><option value="luces">Luces y cortinas</option><option value="b9">Aplicación de B-9</option></optgroup></select></label>
+<label>Responsable<input name="responsable" autocomplete="off"></label>
+<label>Fecha compromiso<input name="compromiso" type="date" min="2020-01-01" max="2100-12-31"></label>
+</div>
+<div class="tb-fields">
+<label>Hallazgo<textarea name="hallazgo"></textarea></label>
+<label>Causa<textarea name="causa"></textarea></label>
+<label>Acción<textarea name="accion"></textarea></label>
+</div>
+<div class="tb-actions"><button type="submit" class="tb-btn primary">Agregar plan</button><p class="tb-msg" id="a-msg" hidden></p></div>
+</form>
+<div class="tb-wrap"><table class="tb-table"><thead><tr><th>Indicador</th><th>Área</th><th>Hallazgo</th><th>Causa</th><th>Acción</th><th>Responsable</th><th>Fecha compromiso</th><th>Estado</th><th></th></tr></thead><tbody id="acc-body"></tbody></table></div>
+</section>
+
+<details class="tb-defs" style="margin-top:28px">
+<summary>Cómo se evalúa cada día</summary>
+<ul>
+<li>Seguridad: cumple si los accidentes del día son 0.</li>
+<li>Presentismo: presentes ÷ programados; cumple desde 97,5 %.</li>
+<li>Buena permanencia: dato semanal de Gestión Humana; cumple desde 85 % y se aplica a los 7 días de esa semana (hasta hoy).</li>
+<li>Calidad: cumple desde 95.</li>
+<li>Productividad: cada área tiene su estándar de rendimiento y cumple si lo iguala o supera: Desbotón DXZ 1,4 cuadros/hora; Desmalece 3 camas/hora; Coquito 2 camas/hora; Tutorado 26 camas/hora; Colocación de malla 2.135 tallos/hora; Desbotón POZ 6.400 tallos/hora; Corte Ruscus 214 tallos/hora. Con varias áreas se promedia el % del estándar y cumple solo si todas las áreas con dato lo cumplen. Aplicación Stomp, Luces y cortinas y Aplicación de B-9 aún no tienen estándar.</li>
+<li>Costo: dato semanal; cumple si la ejecución de costo no pasa de 100 % y se aplica a los 7 días de esa semana (hasta hoy).</li>
+<li>Con «Todas las áreas» o un supervisor, los accidentes, programados y presentes se suman; los días sin accidentes toman el menor valor; calidad y ejecuciones se promedian entre las áreas con dato.</li>
+<li>Ejecución de horas y de producción también son datos semanales; se muestran como referencia y no pintan el calendario.</li>
+</ul>
+</details>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
